@@ -7,6 +7,6 @@ const RepairStore = (() => {
   const update = async (id, changes) => { const payload = {}; if (changes.status !== undefined) payload.status=changes.status; if (changes.assignee !== undefined) payload.assignee=changes.assignee; if (changes.note !== undefined) payload.note=changes.note; const { data, error } = await client.from('repair_requests').update(payload).eq('case_number', id).select().single(); fail(error); return toItem(data); };
   const signIn = async (email,password) => { const { data,error }=await client.auth.signInWithPassword({email,password}); fail(error); return data.user; };
   const signOut = () => client.auth.signOut();
-  const profile = async userId => { const {data,error}=await client.from('profiles').select('id,name,role').eq('id',userId).single(); fail(error); return data; };
+  const profile = async userId => { const {data,error}=await client.from('profiles').select('id,name,role,active').eq('id',userId).single(); fail(error); return data; };
   return { all, add, update, signIn, signOut, profile };
 })();
