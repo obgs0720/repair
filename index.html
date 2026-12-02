@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="修好通報修服務平台">
+  <title>修好通｜報修服務平台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="compact.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav"><a class="brand" href="#top"><span>修</span>修好通</a><nav aria-label="主要導覽"><a href="#top">首頁</a><a href="#repairs">我的報修</a><a href="#new-repair">我要報修</a><a href="#help">使用說明</a></nav><a class="admin-link" href="admin.html">管理後台 ↗</a></div></header>
+  <main id="top" class="container">
+    <section class="hero"><div><p class="eyebrow">REPAIR SERVICE</p><h1>需要維修？<br><span>我們幫你處理。</span></h1><p class="lead">快速提交問題，隨時掌握處理進度。</p><a class="button" href="#new-repair">開始報修 <b>→</b></a></div><div class="hero-mark" aria-hidden="true"><strong>✓</strong><i>修</i></div></section>
+    <section id="repairs" class="section"><div class="section-head"><div><p class="eyebrow">MY REPAIRS</p><h2>我的報修</h2></div><a class="text-link" href="#repairs">查看全部 →</a></div><div id="repair-list" class="repair-list"></div></section>
+    <section id="new-repair" class="section"><div class="section-head"><div><p class="eyebrow">NEW REQUEST</p><h2>我要報修</h2></div><span class="muted">填寫以下資料即可送出</span></div><form id="repair-form" class="form-card"><div class="form-grid"><label>問題標題<input name="title" required placeholder="例如：三樓茶水間水龍頭漏水"></label><label>報修類型<select name="type" required><option value="">請選擇類型</option><option>水電</option><option>空調</option><option>網路與設備</option><option>門窗與家具</option><option>其他</option></select></label><label>發生地點<input name="location" required placeholder="例如：行政樓三樓茶水間"></label><label>緊急程度<select name="priority"><option>一般</option><option>重要</option><option>緊急</option></select></label></div><label>問題描述<textarea name="description" rows="4" required placeholder="請描述問題、發生時間與需要注意的事項"></textarea><div class="form-actions"><p>送出後，管理人員會在 1 個工作日內確認案件。</p><button class="button" type="submit">送出報修 <b>→</b></button></div></form></section>
+    <section id="help" class="steps"><article><b>01</b><div><h3>填寫報修內容</h3><p>說明問題類型、地點與狀況。</p></div></article><article><b>02</b><div><h3>等待案件受理</h3><p>管理人員確認後安排處理。</p></div></article><article><b>03</b><div><h3>追蹤處理進度</h3><p>在我的報修查看最新狀態。</p></div></article></section>
+  </main><dialog id="repair-dialog"><div class="dialog-card"><button class="dialog-close" data-close aria-label="關閉">×</button><p class="eyebrow">REPAIR DETAIL</p><h2 id="detail-title">案件詳情</h2><div id="detail-content"></div></div></dialog><div id="toast" role="status" aria-live="polite"></div><script src="data.js"></script><script src="app.js" defer></script>
+</body>
+</html>
